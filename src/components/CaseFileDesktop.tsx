@@ -372,7 +372,7 @@ export default function CaseFileDesktop({
                           <button
                             className={styles.openButton}
                             type="button"
-                            data-cursor-action="open"
+                            data-cursor-action="case-study"
                             onClick={() => onOpenProject(index)}
                           >
                             Open case study

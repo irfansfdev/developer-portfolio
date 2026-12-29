@@ -457,7 +457,7 @@ export default function ProjectDevices({
                 className={styles.phoneOverlay}
                 style={style}
                 key={`phone-${index}`}
-                data-cursor-action={onOpen ? "open" : undefined}
+                data-cursor-action={onOpen ? "case-study" : undefined}
                 role={onOpen ? "button" : undefined}
                 tabIndex={onOpen ? 0 : undefined}
                 aria-label={onOpen ? `Open ${project.title} case study` : undefined}
@@ -480,7 +480,7 @@ export default function ProjectDevices({
             style={desktopStyle}
             data-layout-id={desktopLayoutId}
             data-openable={Boolean(onOpen)}
-            data-cursor-action={onOpen ? "open" : undefined}
+            data-cursor-action={onOpen ? "case-study" : undefined}
             role={onOpen ? "button" : undefined}
             tabIndex={onOpen ? 0 : undefined}
             aria-label={onOpen ? `Open ${project.title} case study` : undefined}

@@ -844,12 +844,29 @@
   font-family: var(--font-body);
   font-size: 14px;
   text-decoration: none;
+  transition:
+    background-color calc(var(--dur-fast) * var(--motion-scale)) var(--ease-main),
+    border-color calc(var(--dur-fast) * var(--motion-scale)) var(--ease-main),
+    color calc(var(--dur-fast) * var(--motion-scale)) var(--ease-main);
 }
 
 .modalActions a:first-child {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modalActions a[data-action="github"]:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 78%, white);
+    color: var(--accent-fg);
+  }
+
+  .modalActions a[data-action="live"]:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 @container interactive-demo (max-width: 720px) {

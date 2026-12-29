@@ -21,7 +21,8 @@
   transition:
     opacity calc(var(--dur-fast) * var(--motion-scale)) var(--ease-main),
     border-color calc(var(--dur-fast) * var(--motion-scale)) var(--ease-main),
-    background-color calc(var(--dur-fast) * var(--motion-scale)) var(--ease-main);
+    background-color calc(var(--dur-fast) * var(--motion-scale)) var(--ease-main),
+    box-shadow calc(var(--dur-fast) * var(--motion-scale)) var(--ease-main);
 }
 
 .cursorDot {
@@ -29,6 +30,35 @@
   height: 8px;
   background: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.cursorPointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 25px;
+  height: 28px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cursorPointer path {
+  fill: color-mix(in srgb, var(--bg-elevated) 82%, var(--accent));
+  stroke: color-mix(in srgb, var(--accent) 72%, var(--fg));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1px;
+}
+
+.cursorLayer[data-pointer="true"] .cursorDot,
+.cursorLayer[data-pointer="true"] .cursorTrail,
+.cursorLayer[data-pointer="true"] .cursorAction {
+  opacity: 0;
+}
+
+.cursorLayer[data-pointer="true"] .cursorPointer {
+  display: block;
 }
 
 .hot {
@@ -107,4 +137,5 @@
   .cursorAction {
     transition: none;
   }
+
 }

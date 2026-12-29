@@ -566,11 +566,6 @@ body {
   border: 1px solid var(--glass-border);
 }
 
-.magnetic-btn {
-  position: relative;
-  will-change: transform;
-}
-
 .grain {
   position: fixed;
   inset: 0;

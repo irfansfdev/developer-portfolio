@@ -41,7 +41,7 @@ function getHeroMotionTokens(): HeroMotionTokens {
   };
 }
 
-function MagneticButton({
+function HeroButton({
   children,
   className,
   href,
@@ -54,33 +54,12 @@ function MagneticButton({
   target?: string;
   rel?: string;
 }) {
-  const ref = useRef<HTMLAnchorElement>(null);
-
-  const handleMouse = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    el.style.setProperty("--magnetic-x", `${x * 0.35}px`);
-    el.style.setProperty("--magnetic-y", `${y * 0.35}px`);
-  };
-  const reset = () => {
-    if (ref.current) {
-      ref.current.style.setProperty("--magnetic-x", "0px");
-      ref.current.style.setProperty("--magnetic-y", "0px");
-    }
-  };
-
   return (
     <a
-      ref={ref}
       href={href}
       target={target}
       rel={rel}
-      onMouseMove={handleMouse}
-      onMouseLeave={reset}
-      className={`magnetic-btn ${className}`}
+      className={className}
     >
       {children}
     </a>
@@ -456,15 +435,15 @@ export default function Hero() {
             {...entrance(5)}
             className="hero-buttons mt-6 grid max-w-[520px] grid-cols-1 gap-3 min-[390px]:grid-cols-2"
           >
-            <MagneticButton
+            <HeroButton
               href="#projects"
               className="hero-button hero-button--primary group flex w-full items-center justify-center gap-2 px-4 text-sm font-semibold sm:px-5"
             >
               <FolderKanban size={16} />
               Projects
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-            </MagneticButton>
-            <MagneticButton
+            </HeroButton>
+            <HeroButton
               href="/Muhammad_Irfan_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
@@ -472,7 +451,7 @@ export default function Hero() {
             >
               <FileText size={16} style={{ color: "var(--hero-accent)" }} />
               View Resume
-            </MagneticButton>
+            </HeroButton>
           </motion.div>
 
           <motion.p
@@ -561,30 +540,11 @@ export default function Hero() {
         #home .hero-button {
           position: relative;
           min-height: 48px;
-          overflow: hidden;
-          isolation: isolate;
           border-radius: var(--radius-sm);
-          transform: translate(var(--magnetic-x, 0px), var(--magnetic-y, 0px));
-          transition: transform var(--dur-fast) var(--ease-main);
-        }
-
-        #home .hero-button::before {
-          position: absolute;
-          z-index: -1;
-          inset: 0;
-          border-radius: inherit;
-          background: color-mix(in srgb, var(--hero-accent) 18%, transparent);
-          content: "";
-          opacity: 0;
-          transition: opacity var(--dur-fast) var(--ease-main);
-        }
-
-        #home .hero-button:hover {
-          transform: translate(var(--magnetic-x, 0px), calc(var(--magnetic-y, 0px) - 2px));
-        }
-
-        #home .hero-button:hover::before {
-          opacity: 1;
+          transition:
+            background-color var(--dur-fast) var(--ease-main),
+            border-color var(--dur-fast) var(--ease-main),
+            box-shadow var(--dur-fast) var(--ease-main);
         }
 
         #home .hero-button:focus-visible {
@@ -604,11 +564,23 @@ export default function Hero() {
           color: var(--accent-fg);
         }
 
+        #home .hero-button--primary:hover {
+          border-color: color-mix(in srgb, var(--hero-accent) 86%, white);
+          background: color-mix(in srgb, var(--hero-accent) 86%, white);
+          box-shadow: 0 8px 28px color-mix(in srgb, var(--hero-accent) 38%, transparent);
+        }
+
         #home .hero-button--secondary {
           border: 1px solid color-mix(in srgb, var(--hero-accent) 38%, transparent);
           background: color-mix(in srgb, var(--theme-bg-darker) 72%, transparent);
           color: var(--fg);
           backdrop-filter: blur(10px);
+        }
+
+        #home .hero-button--secondary:hover {
+          border-color: var(--hero-accent);
+          background: color-mix(in srgb, var(--hero-accent) 12%, var(--theme-bg-darker));
+          box-shadow: 0 6px 22px color-mix(in srgb, var(--hero-accent) 14%, transparent);
         }
 
         #home .hero-social-link,
